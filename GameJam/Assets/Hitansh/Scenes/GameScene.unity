@@ -418,6 +418,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144121728}
   m_CullTransparentMesh: 1
+--- !u!1 &181038498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 181038499}
+  - component: {fileID: 181038501}
+  - component: {fileID: 181038500}
+  m_Layer: 0
+  m_Name: MeteorShower (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &181038499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181038498}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.4072616, y: 5.9527974, z: -0.03110485}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 375169269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &181038500
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181038498}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 7
+--- !u!114 &181038501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181038498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9432bdc5f2763cc489772c70c5cbaca2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meteorPrefab: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  spawnInterval: 1
+  spawnRangeX: 10
 --- !u!1 &233610391
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,7 +806,11 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 980273671}
+  - {fileID: 520670000}
+  - {fileID: 1824645207}
   - {fileID: 1361176359}
+  - {fileID: 181038499}
+  - {fileID: 1840196410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &379442110
@@ -1064,6 +1143,141 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 503075858}
   m_CullTransparentMesh: 1
+--- !u!1001 &520669999
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 375169269}
+    m_Modifications:
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.4072616
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.9527974
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.03110485
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864040568404722460, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Constraints
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864040568404722460, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Name
+      value: Meteor (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 520670003}
+    - targetCorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 520670002}
+  m_SourcePrefab: {fileID: 100100000, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+--- !u!4 &520670000 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  m_PrefabInstance: {fileID: 520669999}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &520670001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  m_PrefabInstance: {fileID: 520669999}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &520670002
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520670001}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
+--- !u!114 &520670003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520670001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5730459a72236f94f9287f7106e49780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yThreshold: -6.5
+  damage: 20
 --- !u!1 &603978435
 GameObject:
   m_ObjectHideFlags: 0
@@ -3209,6 +3423,216 @@ MonoBehaviour:
   currentHealth: 0
   healthBar: {fileID: 694077802}
   deathMessageText: {fileID: 503075860}
+--- !u!1001 &1824645206
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 375169269}
+    m_Modifications:
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.4072616
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.9527974
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.03110485
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864040568404722460, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Constraints
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4864040568404722460, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Name
+      value: Meteor (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1824645210}
+    - targetCorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1824645209}
+  m_SourcePrefab: {fileID: 100100000, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+--- !u!4 &1824645207 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3770322424310750681, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  m_PrefabInstance: {fileID: 1824645206}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1824645208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  m_PrefabInstance: {fileID: 1824645206}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &1824645209
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824645208}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
+--- !u!114 &1824645210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824645208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5730459a72236f94f9287f7106e49780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yThreshold: -6.5
+  damage: 20
+--- !u!1 &1840196409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1840196410}
+  - component: {fileID: 1840196412}
+  - component: {fileID: 1840196411}
+  m_Layer: 0
+  m_Name: MeteorShower (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1840196410
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840196409}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.4072616, y: 5.9527974, z: -0.03110485}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 375169269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &1840196411
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840196409}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 7
+--- !u!114 &1840196412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840196409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9432bdc5f2763cc489772c70c5cbaca2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meteorPrefab: {fileID: 5783528355891095169, guid: 250dca2a76c43df449f22d944a63d467, type: 3}
+  spawnInterval: 1
+  spawnRangeX: 10
 --- !u!1 &1877457371
 GameObject:
   m_ObjectHideFlags: 0
