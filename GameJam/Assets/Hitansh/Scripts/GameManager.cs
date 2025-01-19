@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI Player1Time; // Assign the player 1 time UI element in the Inspector
     public TextMeshProUGUI Player2Time; // Assign the player 2 time UI element in the Inspector
     private int playersDead = 0; // Add this line
-
+    [SerializeField] GameObject gameOverUI;
     void Awake()
     {
         if (Instance == null)
@@ -21,6 +21,10 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    private void Start()
+    {
+        gameOverUI.SetActive(false);
+    }
 
     public void PlayerDied()
     {
@@ -28,6 +32,7 @@ public class GameManager : MonoBehaviour
         if (playersDead >= 2) // Check if both players have died
         {
             CheckWinner();
+            gameOverUI.SetActive(true);
         }
     }
 
