@@ -1,0 +1,10 @@
+{
+    "name": "MeteorDuel.Game",
+    "rootNamespace": "MeteorDuel",
+    "references": [
+        "MeteorDuel.Core",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "autoReferenced": true
+}

@@ -1,0 +1,4 @@
+# Output of the Unity-free test project
+/tools/**/bin/
+/tools/**/obj/
+!/tools/**/*.csproj
