@@ -1,0 +1,90 @@
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Rule tests (no Unity needed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test tools/CoreTests --logger "console;verbosity=normal"
+
+  # Building needs a free Unity licence. See "Put it online" in the README.
+  licence:
+    name: Look for a Unity licence
+    needs: rules
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      found: ${{ steps.look.outputs.found }}
+    steps:
+      - id: look
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No UNITY_LICENSE secret yet, so the browser version was not built."
+          fi
+
+  build:
+    name: Play tests and browser build
+    needs: licence
+    if: needs.licence.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: GameJam/Library
+          key: Library-${{ hashFiles('GameJam/Assets/**', 'GameJam/Packages/**', 'GameJam/ProjectSettings/**') }}
+          restore-keys: Library-
+      - uses: game-ci/unity-test-runner@v4
+        with:
+          projectPath: GameJam
+          testMode: all
+      - uses: game-ci/unity-builder@v4
+        with:
+          projectPath: GameJam
+          targetPlatform: WebGL
+          buildName: meteor-duel
+          versioning: None
+      - run: sudo chmod -R a+rX build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/WebGL/meteor-duel
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

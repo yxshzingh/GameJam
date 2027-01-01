@@ -1,0 +1,19 @@
+{
+    "name": "MeteorDuel.PlayModeTests",
+    "rootNamespace": "MeteorDuel.Tests",
+    "references": [
+        "MeteorDuel.Core",
+        "MeteorDuel.Game",
+        "UnityEngine.UI",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}
